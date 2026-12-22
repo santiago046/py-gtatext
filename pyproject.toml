@@ -1,0 +1,102 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gtatext"
+version = "1.0.0"
+description = "Read and write GTA text (GXT) files."
+requires-python = ">=3.12"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.scripts]
+gtatext-tool = "gtatext.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["gtatext", "gtatext.builtin_maps"]
+
+[tool.setuptools.package-data]
+"gtatext.builtin_maps" = ["*.toml"]
+
+# Ruff formatting
+[tool.ruff]
+line-length = 80
+indent-width = 4
+target-version = "py313"
+
+[tool.ruff.lint]
+extend-select = [
+    "B033",
+    "D",
+    "D415",
+    "E501",
+    "I",
+    "N",
+    "PLC2401",
+    "PLE0115",
+    "PLE0116",
+    "PLE0117",
+    "PLE0241",
+    "PLE0302",
+    "PLE0604",
+    "PLE0605",
+    "PLE0643",
+    "PLE1205",
+    "PLE1206",
+    "PLE1307",
+    "PLE1310",
+    "PLE1507",
+    "PLE1519",
+    "PLE1520",
+    "PLE2502",
+    "PLE2510",
+    "PLE2512",
+    "PLE2513",
+    "PLE2514",
+    "PLE2515",
+    "PLW0108",
+    "PLW0127",
+    "PLW0128",
+    "PLW0129",
+    "PLW0131",
+    "PLW0177",
+    "PLW0211",
+    "PLW0245",
+    "PLW0602",
+    "PLW0604",
+    "PLW0711",
+    "PLW1501",
+    "PLW1507",
+    "PLW1508",
+    "PLW1509",
+    "PLW2101",
+    "PLW3301",
+    "TID252",
+    "UP",
+    "W291",
+]
+
+ignore = [
+    "D417",
+    "UP004",
+]
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+force-single-line = true
+single-line-exclusions = [
+    "collections.abc",
+    "typing",
+    "typing_extensions",
+]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
