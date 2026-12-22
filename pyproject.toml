@@ -25,7 +25,6 @@ packages = ["gtatext", "gtatext.builtin_maps"]
 [tool.ruff]
 line-length = 80
 indent-width = 4
-target-version = "py313"
 
 [tool.ruff.lint]
 extend-select = [
